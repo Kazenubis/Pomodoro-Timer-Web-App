@@ -1,0 +1,218 @@
+/* Pomodoro Timer — "growing focus" design.
+   Light, garden-toned — deliberately not a dark dev-tool theme, and
+   deliberately not the generic cream/terracotta pairing either: the hue
+   family here is sage/moss/soil, grounded in the plant-growth metaphor
+   (each finished work session grows the plant a stage further). */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --page: #eef3ea;
+  --surface: #ffffff;
+  --ink: #23301f;
+  --ink-muted: #5b6b53;
+  --moss: #3f6644;
+  --moss-dark: #2c4a30;
+  --soil: #8b5e3c;
+  --coral: #e07854;
+  --coral-dark: #c15f3c;
+  --ring-track: #dbe6d4;
+  --border: #dbe6d4;
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin: 0 0 0.4rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+
+.subtitle {
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin: 0 0 2rem;
+  max-width: 46ch;
+}
+
+.timer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 1px 0 rgba(35, 48, 31, 0.03);
+}
+
+.ring-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 1.5rem;
+}
+
+.ring-wrap svg { transform: rotate(-90deg); }
+
+.ring-track { stroke: var(--ring-track); }
+.ring-progress {
+  stroke: var(--moss);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear, stroke 0.3s ease;
+}
+.ring-progress.break { stroke: var(--coral); }
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.time-display {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.mode-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-top: 0.3rem;
+}
+.mode-label.break { color: var(--coral-dark); }
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+button {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: var(--moss);
+  color: #fff;
+}
+button:hover { background: var(--moss-dark); }
+button.secondary {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+button.secondary:hover { background: var(--ring-track); }
+
+.settings {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.field-inline label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.3rem;
+}
+
+.field-inline input {
+  width: 70px;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.field-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.field-toggle label {
+  margin-bottom: 0.5rem;
+}
+
+.field-toggle input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--moss);
+  cursor: pointer;
+}
+
+.growth-card {
+  margin-top: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.growth-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+
+.plant-stage {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin: 0.4rem 0;
+}
+
+.growth-caption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
